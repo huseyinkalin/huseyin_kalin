@@ -178,6 +178,7 @@
       gorunum = secilen;
       this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.gorunum === gorunum); });
       yenile();
+      if (gorunum !== 'gun' && takvim.showPicker) takvim.showPicker();
     });
     yenile();
   </script>

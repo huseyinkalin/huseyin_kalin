@@ -126,6 +126,15 @@ li span { flex: 1; min-width: 150px; font-size: 1.02rem; overflow-wrap: anywhere
 ul { display: flex; flex-direction: column; }
 li time { display: inline-block; margin-right: 10px; padding: 1px 8px; border: 1px solid var(--cizgi); border-radius: 8px; color: var(--altin); font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; }
 
+/* Gün / hafta / ay */
+.donem { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.gorunum { display: flex; padding: 3px; border: 1px solid var(--cizgi); border-radius: 999px; }
+.gorunum button { min-height: 34px; padding: 4px 14px; border: 0; font-size: .85rem; color: var(--soluk); }
+.gorunum button[aria-pressed="true"] { background: var(--altin); color: #17140d; font-weight: 700; }
+#takvim { width: auto; padding: 7px 10px; font-size: .85rem; }
+.donem + .gun { margin-top: 10px; }
+ul:not(:empty):not(:has(li:not([hidden])))::after { content: "Bu dönemde iş yok."; display: block; padding: 14px 0; color: var(--soluk); font-size: .88rem; }
+
 /* Geniş ekran */
 @media (min-width: 800px) {
   h1 { font-size: 2.6rem; }

@@ -31,12 +31,19 @@
     <header style="flex-wrap: wrap;">
       <h1 style="flex: 1 1 12rem;">Merhaba, <span id="kim"></span></h1>
       <div style="display: flex; align-items: center; gap: 8px;">
-        <input id="takvim" type="date" aria-label="Takvim" title="Takvim" style="width: auto; padding: 6px 10px; font-size: .85rem;">
         <button id="cikis" type="button">Çıkış</button>
       </div>
     </header>
 
-    <p class="gun">Bugünün listesi · <time id="tarih"></time></p>
+    <div class="donem">
+      <div class="gorunum" role="group" aria-label="Görünüm">
+        <button type="button" data-gorunum="gun" aria-pressed="true">Gün</button>
+        <button type="button" data-gorunum="hafta" aria-pressed="false">Hafta</button>
+        <button type="button" data-gorunum="ay" aria-pressed="false">Ay</button>
+      </div>
+      <input id="takvim" type="date" aria-label="Tarih seç" title="Tarih seç">
+    </div>
+    <p class="gun" id="tarih"></p>
 
     <form id="gorev-formu">
       <input id="gorev" type="text" placeholder="Görev ekle" aria-label="Yeni görev" maxlength="120" required>
@@ -68,32 +75,75 @@
 
   <script src="script.js"></script>
   <script>
-    document.getElementById('tarih').textContent = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+    // Gün / hafta / ay görünümü. Her görevin tarihi ve saati metnin başında saklanır:
+    // "[2026-12-10] 10:00 · Toplantı". Tarihi olmayan eski görevler eklendiği güne sayılır.
+    var gorunum = 'gun';
+    var takvim = document.getElementById('takvim');
 
-    // Takvim bugünün tarihiyle açılır
-    var bugun = new Date();
-    document.getElementById('takvim').value = bugun.getFullYear() + '-' + String(bugun.getMonth() + 1).padStart(2, '0') + '-' + String(bugun.getDate()).padStart(2, '0');
+    function gunYazisi(t) {
+      return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+    }
+    function tarihYap(yazi) { return new Date(yazi + 'T00:00'); }
+    function bicim(t, secenek) { return t.toLocaleDateString('tr-TR', secenek); }
+    takvim.value = gunYazisi(new Date());
 
-    // Saat (isteğe bağlı): kaydedilmeden önce görev metninin başına eklenir ("10:00 · Toplantı")
+    // Seçili dönemin ilk ve son günü (hafta pazartesi başlar)
+    function aralik() {
+      var ilk = tarihYap(takvim.value || gunYazisi(new Date()));
+      var son = new Date(ilk);
+      if (gorunum === 'hafta') {
+        ilk.setDate(ilk.getDate() - (ilk.getDay() + 6) % 7);
+        son = new Date(ilk);
+        son.setDate(son.getDate() + 6);
+      } else if (gorunum === 'ay') {
+        ilk.setDate(1);
+        son = new Date(ilk.getFullYear(), ilk.getMonth() + 1, 0);
+      }
+      return [ilk, son];
+    }
+
+    // Yeni görev, takvimde seçili güne eklenir
     document.addEventListener('submit', function (olay) {
       if (olay.target.id !== 'gorev-formu') return;
       var saat = document.getElementById('saat'), gorev = document.getElementById('gorev');
-      if (saat.value && gorev.value.trim()) gorev.value = saat.value + ' · ' + gorev.value.trim();
+      if (gorev.value.trim()) {
+        gorev.value = '[' + (takvim.value || gunYazisi(new Date())) + '] ' + (saat.value ? saat.value + ' · ' : '') + gorev.value.trim();
+      }
       saat.value = '';
     }, true);
 
-    // Kartlarda saati rozet yap ve saatli işleri saate göre üste diz
-    function saatleriGoster(liste) {
+    // Görevlerin tarih/saatini rozet yap, sırala, dönem dışındakileri gizle
+    function gorevleriGoster(liste) {
+      var sinir = aralik().map(gunYazisi);
       Array.from(liste.children).forEach(function (li) {
         var span = li.querySelector('span');
-        var parca = span.textContent.match(/^(\d\d):(\d\d) · (.*)$/);
-        li.style.order = 1440;
-        if (!parca) return;
-        li.style.order = Number(parca[1]) * 60 + Number(parca[2]);
-        var rozet = document.createElement('time');
-        rozet.textContent = parca[1] + ':' + parca[2];
-        span.replaceChildren(rozet, parca[3]);
+        if (!li.dataset.tarih) {
+          var parca = span.textContent.match(/^(?:\[(\d{4}-\d\d-\d\d)\] )?(?:(\d\d:\d\d) · )?([\s\S]*)$/);
+          li.dataset.tarih = parca[1] || gunYazisi(new Date(Number(li.dataset.id)));
+          li.dataset.saat = parca[2] || '';
+          li.dataset.metin = parca[3];
+        }
+        var tarih = li.dataset.tarih, saat = li.dataset.saat;
+        var etiket = [gorunum === 'gun' ? '' : bicim(tarihYap(tarih), { day: 'numeric', month: 'short' }), saat].join(' ').trim();
+        span.textContent = li.dataset.metin;
+        if (etiket) {
+          var rozet = document.createElement('time');
+          rozet.textContent = etiket;
+          span.prepend(rozet);
+        }
+        // Gün sırası, aynı gün içinde saat sırası (saatsizler sonda)
+        var dakika = saat ? Number(saat.slice(0, 2)) * 60 + Number(saat.slice(3)) : 1440;
+        li.style.order = (Number(tarih.slice(0, 4)) - 2000) * 600000 + Number(tarih.slice(-2)) * 1500 + Number(tarih.slice(5, 7)) * 50000 + dakika;
+        li.hidden = tarih < sinir[0] || tarih > sinir[1];
       });
+    }
+
+    function basligiYaz() {
+      var a = aralik();
+      document.getElementById('tarih').textContent =
+        gorunum === 'gun' ? bicim(a[0], { day: 'numeric', month: 'long', weekday: 'long' })
+        : gorunum === 'hafta' ? bicim(a[0], { day: 'numeric', month: 'long' }) + ' – ' + bicim(a[1], { day: 'numeric', month: 'long' })
+        : bicim(a[0], { month: 'long', year: 'numeric' });
     }
 
     // Görev sayaçları ve günün ilerlemesi: listeler değiştikçe güncellenir
@@ -101,22 +151,35 @@
       var adet = {};
       document.querySelectorAll('.sutunlar section').forEach(function (bolum) {
         var liste = bolum.querySelector('ul');
-        adet[liste.id] = liste.children.length;
-        bolum.querySelector('.sayac').textContent = liste.children.length;
+        adet[liste.id] = liste.querySelectorAll('li:not([hidden])').length;
+        bolum.querySelector('.sayac').textContent = adet[liste.id];
       });
       var toplam = adet.yapilacak + adet.yapiliyor + adet.bitti;
       var yuzde = toplam ? Math.round(adet.bitti * 100 / toplam) : 0;
       document.querySelector('.halka').style.setProperty('--yuzde', yuzde + '%');
       document.getElementById('yuzde').textContent = '%' + yuzde;
-      document.getElementById('durum').textContent = !toplam ? 'İlk görevini ekleyerek başla.'
+      document.getElementById('durum').textContent = !toplam ? 'Bu dönemde görev yok.'
         : adet.bitti === toplam ? 'Hepsi bitti, eline sağlık.'
         : toplam + ' görevden ' + adet.bitti + ' tanesi bitti.';
     }
     document.querySelectorAll('.sutunlar ul').forEach(function (liste) {
-      new MutationObserver(function () { saatleriGoster(liste); ozetle(); }).observe(liste, { childList: true });
-      saatleriGoster(liste);
+      new MutationObserver(function () { gorevleriGoster(liste); ozetle(); }).observe(liste, { childList: true });
     });
-    ozetle();
+
+    function yenile() {
+      basligiYaz();
+      document.querySelectorAll('.sutunlar ul').forEach(gorevleriGoster);
+      ozetle();
+    }
+    takvim.addEventListener('change', yenile);
+    document.querySelector('.gorunum').addEventListener('click', function (olay) {
+      var secilen = olay.target.dataset.gorunum;
+      if (!secilen) return;
+      gorunum = secilen;
+      this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.gorunum === gorunum); });
+      yenile();
+    });
+    yenile();
   </script>
 </body>
 </html>

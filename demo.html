@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görev Panosu · Demo</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;600&display=swap">
+  <style>
+    /* Sunum için: aynı uygulamayı telefon ve bilgisayar çerçevesinde gösterir */
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      display: flex; flex-direction: column;
+      background: radial-gradient(circle at 50% 0, #2a271f, #121210 70%);
+      color: #ece6d8; font: 400 15px/1.5 "Inter", system-ui, sans-serif;
+    }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 24px; }
+    h1 { font: 600 1.2rem "Poppins", system-ui, sans-serif; }
+    h1 span { color: #c9a96a; }
+    .secim { display: flex; gap: 4px; padding: 4px; border: 1px solid #3a362c; border-radius: 999px; }
+    .secim button {
+      padding: 8px 18px; border: 0; border-radius: 999px; background: none;
+      color: #a9a294; font: 600 .9rem "Inter", system-ui, sans-serif; cursor: pointer;
+    }
+    .secim button[aria-pressed="true"] { background: #c9a96a; color: #17140d; }
+
+    .sahne { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 40px; padding: 8px 24px 24px; }
+    .cihaz { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .cihaz p { font-size: .8rem; color: #a9a294; }
+    .cerceve { overflow: hidden; }
+    .cerceve iframe { display: block; border: 0; background: #121210; transform-origin: 0 0; }
+
+    /* Telefon: 375 x 812 */
+    .telefon .cerceve { border: 10px solid #000; border-radius: 44px; box-shadow: 0 0 0 2px #3a362c, 0 30px 60px rgba(0, 0, 0, .5); }
+    .telefon iframe { width: 375px; height: 812px; border-radius: 34px; }
+
+    /* Bilgisayar: 1280 x 800 */
+    .web .cerceve { border: 12px solid #000; border-top-width: 28px; border-radius: 14px; box-shadow: 0 0 0 2px #3a362c, 0 30px 60px rgba(0, 0, 0, .5); position: relative; }
+    .web .cerceve::before { content: "● ● ●"; position: absolute; top: -22px; left: 4px; font-size: 10px; letter-spacing: 2px; color: #555; }
+    .web iframe { width: 1280px; height: 800px; }
+
+    body[data-gorunum="mobil"] .web, body[data-gorunum="web"] .telefon { display: none; }
+  </style>
+</head>
+<body data-gorunum="ikisi">
+  <header>
+    <h1>Görev Panosu <span>· Demo</span></h1>
+    <div class="secim" role="group" aria-label="Görünüm">
+      <button type="button" data-gorunum="mobil" aria-pressed="false">Mobil</button>
+      <button type="button" data-gorunum="web" aria-pressed="false">Web</button>
+      <button type="button" data-gorunum="ikisi" aria-pressed="true">İkisi</button>
+    </div>
+  </header>
+
+  <main class="sahne">
+    <div class="cihaz telefon">
+      <div class="cerceve"><iframe src="index.html" title="Mobil görünüm"></iframe></div>
+      <p>Mobil · 375 × 812</p>
+    </div>
+    <div class="cihaz web">
+      <div class="cerceve"><iframe src="index.html" title="Web görünümü"></iframe></div>
+      <p>Web · 1280 × 800</p>
+    </div>
+  </main>
+
+  <script>
+    var sahne = document.querySelector('.sahne');
+
+    // Çerçeveleri ekrana sığacak kadar küçült (kaydırma olmasın)
+    function sigdir() {
+      var cihazlar = Array.from(document.querySelectorAll('.cihaz')).filter(function (c) {
+        return getComputedStyle(c).display !== 'none';
+      });
+      var genislik = sahne.clientWidth - 48 - 40 * (cihazlar.length - 1);
+      var yukseklik = sahne.clientHeight - 32 - 30;
+      var olcu = cihazlar.map(function (c) {
+        var f = c.querySelector('iframe');
+        var cerceve = c.querySelector('.cerceve');
+        var kenarX = cerceve.offsetWidth - cerceve.clientWidth;
+        var kenarY = cerceve.offsetHeight - cerceve.clientHeight;
+        return { c: c, f: f, w: f.offsetWidth, h: f.offsetHeight, kx: kenarX, ky: kenarY };
+      });
+      var toplamW = olcu.reduce(function (t, o) { return t + o.w + o.kx; }, 0);
+      var enUzun = Math.max.apply(null, olcu.map(function (o) { return o.h + o.ky; }));
+      var oran = Math.min(1, genislik / toplamW, yukseklik / enUzun);
+      olcu.forEach(function (o) {
+        o.f.style.transform = 'scale(' + oran + ')';
+        o.c.querySelector('.cerceve').style.width = (o.w * oran + o.kx) + 'px';
+        o.c.querySelector('.cerceve').style.height = (o.h * oran + o.ky) + 'px';
+      });
+    }
+
+    document.querySelector('.secim').addEventListener('click', function (olay) {
+      var secilen = olay.target.dataset.gorunum;
+      if (!secilen) return;
+      document.body.dataset.gorunum = secilen;
+      this.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.gorunum === secilen);
+      });
+      sigdir();
+    });
+
+    // Bir çerçevede değişiklik olunca diğerini yenile, ikisi aynı veriyi göstersin
+    window.addEventListener('storage', function () {
+      document.querySelectorAll('iframe').forEach(function (f) {
+        if (document.activeElement !== f) f.src = 'index.html';
+      });
+    });
+
+    window.addEventListener('resize', sigdir);
+    sigdir();
+  </script>
+</body>
+</html>

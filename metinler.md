@@ -44,6 +44,7 @@ Sonuç: ✅ geçti, ❌ kaldı. Son test: 4 Aralık 2026, Chrome tabanlı taray�
 1. **Sorun:** Öğrencinin ödevleri ve işleri her yere dağılmış.
 2. **Çözüm:** Telefonda açılan tek sayfalık bir görev panosu. Üç sütun var: Yapılacak, Yapılıyor, Bitti.
 3. **Canlı gösterim:**
+   - Sunumda `demo.html`'i aç: uygulama telefon ve bilgisayar çerçevesinde yan yana görünür. Üstteki **Mobil / Web / İkisi** butonlarıyla görünüm değişir; birinde yapılan değişiklik diğerine de yansır.
    - Ad ve şifreyle giriş yap (ilk girişte hesap kendiliğinden açılır).
    - "Matematik ödevi" ekle, İleri ile "Yapılıyor"a, sonra "Bitti"ye taşı.
    - Sayfayı yenile: her şey yerinde. Çıkış yap, tekrar gir: yine yerinde.

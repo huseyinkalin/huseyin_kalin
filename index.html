@@ -27,6 +27,7 @@
   </main>
 
   <main id="pano-ekrani" hidden>
+    <div class="ozet">
     <header>
       <h1>Merhaba, <span id="kim"></span></h1>
       <button id="cikis" type="button">Çıkış</button>
@@ -38,6 +39,12 @@
       <input id="gorev" type="text" placeholder="Görev ekle" aria-label="Yeni görev" maxlength="120" required>
       <button class="buton" type="submit">Ekle</button>
     </form>
+
+    <div class="ilerleme">
+      <div class="halka"><span id="yuzde">%0</span></div>
+      <p id="durum"></p>
+    </div>
+    </div>
 
     <div class="sutunlar">
       <section>
@@ -59,13 +66,26 @@
   <script>
     document.getElementById('tarih').textContent = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
 
-    // Görev sayacı: listeler değiştikçe başlıktaki sayıyı günceller
-    document.querySelectorAll('.sutunlar section').forEach(function (bolum) {
-      var liste = bolum.querySelector('ul');
-      function say() { bolum.querySelector('.sayac').textContent = liste.children.length; }
-      new MutationObserver(say).observe(liste, { childList: true });
-      say();
+    // Görev sayaçları ve günün ilerlemesi: listeler değiştikçe güncellenir
+    function ozetle() {
+      var adet = {};
+      document.querySelectorAll('.sutunlar section').forEach(function (bolum) {
+        var liste = bolum.querySelector('ul');
+        adet[liste.id] = liste.children.length;
+        bolum.querySelector('.sayac').textContent = liste.children.length;
+      });
+      var toplam = adet.yapilacak + adet.yapiliyor + adet.bitti;
+      var yuzde = toplam ? Math.round(adet.bitti * 100 / toplam) : 0;
+      document.querySelector('.halka').style.setProperty('--yuzde', yuzde + '%');
+      document.getElementById('yuzde').textContent = '%' + yuzde;
+      document.getElementById('durum').textContent = !toplam ? 'İlk görevini ekleyerek başla.'
+        : adet.bitti === toplam ? 'Hepsi bitti, eline sağlık.'
+        : toplam + ' görevden ' + adet.bitti + ' tanesi bitti.';
+    }
+    document.querySelectorAll('.sutunlar ul').forEach(function (liste) {
+      new MutationObserver(ozetle).observe(liste, { childList: true });
     });
+    ozetle();
   </script>
 </body>
 </html>

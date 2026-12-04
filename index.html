@@ -9,8 +9,19 @@
 <body>
 
   <main id="giris-ekrani">
-    <h1>Görev Panosu</h1>
-    <p>Ödevlerin ve işlerin tek yerde: yapılacak, yapılıyor, bitti.</p>
+    <div class="tanitim">
+      <p class="marka">Görev Panosu</p>
+      <h1>Dağınık işler,<br><em>tek bir panoda.</em></h1>
+      <p>Ödevlerini ekle, tek dokunuşla ilerlet, bitenleri gör.</p>
+      <ul>
+        <li>Yapılacak, yapılıyor, bitti: her şey yerli yerinde</li>
+        <li>Tek dokunuşla taşı</li>
+        <li>Çıkıp geri gel, kaldığın yerden devam et</li>
+      </ul>
+    </div>
+
+    <div class="giris-karti">
+      <h2>Hoş geldin</h2>
     <form id="giris-formu">
       <label for="kullanici">Kullanıcı adı</label>
       <input id="kullanici" type="text" autocomplete="username" required>
@@ -20,6 +31,7 @@
       <button class="buton" type="submit">Giriş yap</button>
     </form>
     <p class="not">İlk girişte hesabın otomatik oluşur. Bilgiler yalnızca bu tarayıcıda saklanır.</p>
+    </div>
   </main>
 
   <main id="pano-ekrani" hidden>

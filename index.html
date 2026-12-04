@@ -35,6 +35,15 @@
       </div>
     </header>
 
+    <div class="ilerleme">
+      <div class="daire" aria-hidden="true"><i class="gun-h"></i><i class="hafta-h"></i><i class="ay-h"></i></div>
+      <ul>
+        <li data-donem="gun">Günlük <strong></strong> <span></span></li>
+        <li data-donem="hafta">Haftalık <strong></strong> <span></span></li>
+        <li data-donem="ay">Aylık <strong></strong> <span></span></li>
+      </ul>
+    </div>
+
     <div class="donem">
       <div class="gorunum" role="group" aria-label="Görünüm">
         <button type="button" data-gorunum="gun" aria-pressed="true">Gün</button>
@@ -79,23 +88,6 @@
         <h2>Bitti <span class="sayac">0</span></h2>
         <ul id="bitti"></ul>
       </section>
-    </div>
-    <div class="ilerleme">
-      <div data-donem="gun">
-        <div class="halka"><span>%0</span></div>
-        <h3>Günlük</h3>
-        <p></p>
-      </div>
-      <div data-donem="hafta">
-        <div class="halka"><span>%0</span></div>
-        <h3>Haftalık</h3>
-        <p></p>
-      </div>
-      <div data-donem="ay">
-        <div class="halka"><span>%0</span></div>
-        <h3>Aylık</h3>
-        <p></p>
-      </div>
     </div>
   </main>
 
@@ -265,7 +257,12 @@
       liste.replaceChildren();
       isler.slice(0, 3).forEach(function (li) {
         var madde = document.createElement('li');
-        madde.textContent = (li.dataset.onemli ? '★ ' : '') + (li.dataset.saat ? li.dataset.saat + ' ' : '') + li.dataset.metin;
+        madde.textContent = (li.dataset.saat ? li.dataset.saat + ' ' : '') + li.dataset.metin;
+        if (li.dataset.onemli) {
+          var yildiz = document.createElement('b');
+          yildiz.textContent = '★ ';
+          madde.prepend(yildiz);
+        }
         liste.appendChild(madde);
       });
       if (!isler.length) liste.textContent = 'Yarın için görev yok.';
@@ -294,9 +291,9 @@
         });
         var biten = isler.filter(function (li) { return li.parentElement.id === 'bitti'; }).length;
         var yuzde = isler.length ? Math.round(biten * 100 / isler.length) : 0;
-        kutu.querySelector('.halka').style.setProperty('--yuzde', yuzde + '%');
-        kutu.querySelector('span').textContent = '%' + yuzde;
-        kutu.querySelector('p').textContent = isler.length ? biten + ' / ' + isler.length + ' bitti' : 'Görev yok';
+        document.querySelector('.' + kutu.dataset.donem + '-h').style.setProperty('--yuzde', yuzde + '%');
+        kutu.querySelector('strong').textContent = '%' + yuzde;
+        kutu.querySelector('span').textContent = isler.length ? biten + '/' + isler.length : 'görev yok';
       });
       gorunum = secili;
     }

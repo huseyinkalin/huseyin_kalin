@@ -166,21 +166,30 @@ ul:not(:empty):not(:has(li:not([hidden])))::after { content: "Bu dönemde iş yo
 .onem { margin: 0; cursor: pointer; }
 .onem input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .onem span { display: block; padding: 4px 6px; font-size: 1.2rem; color: var(--soluk); opacity: .5; }
-.onem input:checked + span { color: var(--altin); opacity: 1; }
+.onem input:checked + span { color: #ff4d4d; opacity: 1; }
 .onem input:focus-visible + span { outline: 2px solid var(--altin); }
-.sutunlar li.onemli span::after { content: " ★"; color: var(--altin); }
+.sutunlar li.onemli span::after { content: " ★"; color: #ff4d4d; }
 .yarin { max-width: 280px; margin-top: 12px; font-size: .85rem; }
 .yarin h3 { font: 400 1rem var(--baslik); color: var(--altin); }
 .yarin ol { list-style: none; color: var(--soluk); }
 .yarin li { display: block; padding: 3px 0; border: 0; }
 .yarin li::before { content: none; }
 
-/* Alttaki ilerleme: günlük, haftalık, aylık */
-.ilerleme { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--cizgi); text-align: center; }
-.ilerleme .halka { width: 84px; height: 84px; margin: 0 auto 8px; }
-.ilerleme span { font: 400 1.25rem var(--baslik); }
-.ilerleme h3 { font: 400 1rem var(--baslik); color: var(--altin); }
-.ilerleme p { color: var(--soluk); font-size: .8rem; }
+/* İlerleme: iç içe üç halka (dıştan içe günlük, haftalık, aylık) */
+.ilerleme { display: flex; align-items: center; gap: 18px; max-width: 280px; margin: 16px 0 0; }
+.daire { position: relative; flex: none; width: 96px; height: 96px; }
+.daire i { position: absolute; border-radius: 50%; background: conic-gradient(var(--c) var(--yuzde, 0%), var(--cizgi) 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)); mask: radial-gradient(closest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)); }
+.gun-h { inset: 0; }
+.hafta-h { inset: 11px; }
+.ay-h { inset: 22px; }
+.gun-h, [data-donem="gun"] { --c: #c9a96a; }
+.hafta-h, [data-donem="hafta"] { --c: #d27d5a; }
+.ay-h, [data-donem="ay"] { --c: #6bae8a; }
+.ilerleme ul { display: block; font-size: .85rem; }
+.ilerleme li { display: block; padding: 2px 0; border: 0; }
+.ilerleme li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border: 0; background: var(--c); }
+.ilerleme strong { color: var(--c); }
+.ilerleme li span { font-size: .75rem; color: var(--soluk); min-width: 0; }
 
 /* Geniş ekran */
 @media (min-width: 800px) {
@@ -191,3 +200,4 @@ ul:not(:empty):not(:has(li:not([hidden])))::after { content: "Bu dönemde iş yo
   .ozet .ilerleme { margin-bottom: 0; }
   header { flex-wrap: wrap; }
 }
+.yarin b { color: #ff4d4d; }

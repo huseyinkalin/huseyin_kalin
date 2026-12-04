@@ -5,7 +5,7 @@
 | Yer | Metin |
 |---|---|
 | Giriş başlığı | Görev Panosu |
-| Giriş açıklaması | Ödevlerin ve işlerin tek yerde: yapılacak, yapılıyor, bitti. |
+| Giriş açıklaması | İşlerin, sakin bir düzende. |
 | Giriş notu | İlk girişte hesabın otomatik oluşur. Bilgiler yalnızca bu tarayıcıda saklanır. |
 | Yanlış şifre | Şifre yanlış. Tekrar dene. |
 | Pano başlığı | Merhaba, *kullanıcı adı* |

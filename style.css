@@ -204,3 +204,16 @@ ul:not(:empty):not(:has(li:not([hidden])))::after { content: "Bu dönemde iş yo
 /* Görev ekleme en üstte ve belirgin */
 #gorev-formu { margin: 18px 0 4px; padding: 4px 10px 4px 14px; border: 1px solid var(--altin); border-radius: 16px; background: rgba(201, 169, 106, .08); }
 .yarin { margin-top: 14px; padding: 8px 14px; border-left: 2px solid var(--altin); }
+
+/* Dönem seçimi görev eklerken açılır */
+.donem:not(.acik) { display: none; }
+/* Yatay takvim, listenin üstünde */
+.sag { min-width: 0; }
+.sag #ay-takvimi { max-width: none; margin: 14px 0 6px; }
+.sag .ay-izgara { position: relative; display: flex; gap: 4px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.sag .ay-izgara > span, .sag .ay-izgara > i { display: none; }
+.sag .ay-izgara button { flex: 0 0 44px; height: 56px; }
+.sag .ay-izgara button::before { content: attr(data-ad); font-size: .62rem; opacity: .65; }
+.sag > .gun { margin: 0 0 14px; }
+#pano-ekrani { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 800px) { #pano-ekrani:not([hidden]) { grid-template-columns: 380px minmax(0, 1fr); } }

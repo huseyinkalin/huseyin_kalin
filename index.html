@@ -41,6 +41,14 @@
       <label class="onem" title="Önemli olarak işaretle"><input id="onemli" type="checkbox" aria-label="Önemli"><span>★</span></label>
       <button class="buton" type="submit">Ekle</button>
     </form>
+    <div class="donem">
+      <div class="gorunum" role="group" aria-label="Görünüm">
+        <button type="button" data-gorunum="gun" aria-pressed="true">Gün</button>
+        <button type="button" data-gorunum="hafta" aria-pressed="false">Hafta</button>
+        <button type="button" data-gorunum="ay" aria-pressed="false">Ay</button>
+      </div>
+      <input id="takvim" type="date" hidden>
+    </div>
 
     <div class="ilerleme">
       <div class="daire" aria-hidden="true"><i class="gun-h"></i><i class="hafta-h"></i><i class="ay-h"></i></div>
@@ -55,14 +63,11 @@
       <h3>Yarının önemli görevi!</h3>
       <ol id="yarin-liste"></ol>
     </div>
-    <div class="donem">
-      <div class="gorunum" role="group" aria-label="Görünüm">
-        <button type="button" data-gorunum="gun" aria-pressed="true">Gün</button>
-        <button type="button" data-gorunum="hafta" aria-pressed="false">Hafta</button>
-        <button type="button" data-gorunum="ay" aria-pressed="false">Ay</button>
-      </div>
-      <input id="takvim" type="date" hidden>
+
+
     </div>
+
+    <div class="sag">
     <div id="ay-takvimi">
       <div class="ay-ust">
         <strong id="ay-adi"></strong>
@@ -72,10 +77,6 @@
       <div class="ay-izgara" id="ay-izgara"></div>
     </div>
     <p class="gun" id="tarih"></p>
-
-
-    </div>
-
     <div class="sutunlar">
       <section>
         <h2>Yapılacak <span class="sayac">0</span></h2>
@@ -89,6 +90,7 @@
         <h2>Bitti <span class="sayac">0</span></h2>
         <ul id="bitti"></ul>
       </section>
+    </div>
     </div>
   </main>
 
@@ -220,6 +222,7 @@
         kutu.type = 'button';
         kutu.dataset.gun = gun;
         kutu.textContent = g;
+        kutu.dataset.ad = bicim(new Date(yil, ay, g), { weekday: 'short' });
         if (gun === bugun) kutu.classList.add('bugun');
         if (gun >= sinir[0] && gun <= sinir[1]) kutu.classList.add('secili');
         var isaret = document.createElement('em');
@@ -232,6 +235,8 @@
         kutu.appendChild(isaret);
         izgara.appendChild(kutu);
       }
+      var ilk = izgara.querySelector('[data-gun="' + takvim.value + '"]');
+      if (ilk) izgara.scrollLeft = ilk.offsetLeft - izgara.clientWidth / 2 + ilk.offsetWidth / 2;
     }
 
     document.getElementById('ay-takvimi').addEventListener('click', function (olay) {
@@ -269,6 +274,13 @@
       if (!isler.length) liste.textContent = 'Yarın için önemli görev yok.';
       if (isler.length > 3) liste.append('+' + (isler.length - 3) + ' görev daha');
     }
+
+    // Gün / Hafta / Ay seçimi yalnızca görev eklerken görünür
+    ['click', 'focusin'].forEach(function (tur) {
+      document.addEventListener(tur, function (olay) {
+        document.querySelector('.donem').classList.toggle('acik', !!olay.target.closest('#gorev-formu, .donem'));
+      });
+    });
 
     // Görev sayaçları ve günün ilerlemesi: listeler değiştikçe güncellenir
     function ozetle() {

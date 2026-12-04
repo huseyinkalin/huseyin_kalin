@@ -6,7 +6,7 @@
   --cizgi: rgba(239, 233, 220, .1);
   --altin: #c9a96a;
   color-scheme: dark;
-  --baslik: "Fraunces", Georgia, serif;
+  --baslik: "Poppins", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -18,10 +18,10 @@ body {
     radial-gradient(800px 700px at 110% 40%, rgba(46, 94, 76, .28), transparent 70%),
     #0e100f fixed;
   color: var(--yazi);
-  font: 500 15px/1.55 "Manrope", system-ui, sans-serif;
+  font: 400 15px/1.55 "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2 { font-family: var(--baslik); font-weight: 400; letter-spacing: -.01em; }
+h1, h2 { font-family: var(--baslik); font-weight: 600; letter-spacing: -.01em; }
 h1 { font-size: 2.1rem; line-height: 1.15; overflow-wrap: anywhere; }
 h2 { font-size: 1.3rem; }
 
@@ -77,7 +77,7 @@ label { font-size: .82rem; font-weight: 600; color: var(--soluk); margin-top: 8p
 /* Pano */
 #pano-ekrani { max-width: 1100px; margin: 0 auto; padding: 32px 18px 56px; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-#kim { font-style: italic; color: var(--altin); }
+#kim { color: var(--altin); }
 .gun { margin-top: 4px; color: var(--soluk); }
 #gorev-formu { display: flex; align-items: center; gap: 8px; max-width: 440px; margin: 22px 0 26px; border-bottom: 1px solid var(--cizgi); }
 #gorev-formu::before { content: "+"; color: var(--altin); font-size: 1.4rem; line-height: 1; }
@@ -103,8 +103,8 @@ header { display: flex; justify-content: space-between; align-items: center; gap
 section { --renk: var(--altin); margin-bottom: 30px; }
 section:nth-child(2) { --renk: #d27d5a; }
 section:nth-child(3) { --renk: #6bae8a; }
-section h2 { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--cizgi); color: var(--renk); font-style: italic; }
-.sayac { font: 600 .8rem "Manrope", system-ui, sans-serif; font-style: normal; color: var(--soluk); }
+section h2 { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--cizgi); color: var(--renk); }
+.sayac { font: 600 .8rem "Inter", system-ui, sans-serif; color: var(--soluk); }
 ul { list-style: none; }
 ul:empty::after { content: "Henüz iş yok."; display: block; padding: 14px 0; color: var(--soluk); font-size: .88rem; }
 #yapilacak:empty::after { content: "Yeni görev ekleyebilirsin."; }

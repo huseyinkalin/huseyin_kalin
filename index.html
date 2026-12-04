@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elif · İç Mimar | Anahtar teslim ev yenileme</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="giris">
+    <img src="gorseller/giris.jpg" alt="Yenilenmiş bir salon (temsili)">
+    <div class="giris-yazi">
+      <h1>Evinizi baştan sona, anahtar teslim yeniliyoruz</h1>
+      <a class="buton" href="#randevu">Keşif Randevusu Al</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="once-sonra">
+      <h2>Önce / Sonra</h2>
+      <p>Çizgiyi sağa sola kaydırın, farkı görün.</p>
+      <!-- script.js: range değişince #kaydirici üzerinde --konum değerini ayarlar (örn. "30%") -->
+      <div id="kaydirici">
+        <img src="gorseller/sonra.jpg" alt="Yenileme sonrası (temsili)">
+        <img class="once" src="gorseller/once.jpg" alt="Yenileme öncesi (temsili)">
+        <span class="etiket sol">Önce</span>
+        <span class="etiket sag">Sonra</span>
+        <span class="cizgi"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma">
+      </div>
+      <p class="not">Görseller temsilidir.</p>
+    </section>
+
+    <section id="projeler">
+      <h2>Projeler</h2>
+      <div class="kartlar">
+        <article>
+          <img src="gorseller/proje1.jpg" alt="Salon projesi (temsili)">
+          <h3>Salon</h3>
+          <p>35 m² · 5 hafta</p>
+        </article>
+        <article>
+          <img src="gorseller/proje2.jpg" alt="Mutfak projesi (temsili)">
+          <h3>Mutfak</h3>
+          <p>14 m² · 4 hafta</p>
+        </article>
+        <article>
+          <img src="gorseller/proje3.jpg" alt="Banyo projesi (temsili)">
+          <h3>Banyo</h3>
+          <p>7 m² · 3 hafta</p>
+        </article>
+      </div>
+      <p class="not">Proje bilgileri ve görseller temsilidir.</p>
+    </section>
+
+    <section id="surec">
+      <h2>Süreç</h2>
+      <ol>
+        <li><h3>Keşif</h3><p>Evinizi yerinde görür, ihtiyacınızı dinleriz.</p></li>
+        <li><h3>Tasarım</h3><p>Planı ve malzemeleri birlikte netleştiririz.</p></li>
+        <li><h3>Uygulama</h3><p>İşin tamamını tek elden yürütürüz.</p></li>
+        <li><h3>Anahtar teslim</h3><p>Evinizi yaşamaya hazır teslim ederiz.</p></li>
+      </ol>
+    </section>
+
+    <section id="hakkimizda">
+      <h2>Hakkımızda</h2>
+      <img src="gorseller/elif.jpg" alt="İç mimar Elif (temsili)">
+      <p>Merhaba, ben Elif. İç mimarım. Evleri baştan sona, anahtar teslim yeniliyoruz. Siz ustaların peşinde koşmayın diye süreci biz takip ediyoruz.</p>
+    </section>
+
+    <section id="randevu">
+      <h2>Keşif Randevusu</h2>
+      <p>Formu doldurun, WhatsApp'ta hazır mesajınız açılsın.</p>
+      <form id="randevu-formu">
+        <label for="ad">Adınız</label>
+        <input id="ad" name="ad" type="text" autocomplete="name" required>
+
+        <label for="semt">Semt</label>
+        <input id="semt" name="semt" type="text" required>
+
+        <label for="ev-tipi">Ev tipi</label>
+        <select id="ev-tipi" name="ev-tipi" required>
+          <option value="">Seçin</option>
+          <option>1+1</option>
+          <option>2+1</option>
+          <option>3+1</option>
+          <option>4+1 ve üzeri</option>
+          <option>Müstakil ev</option>
+        </select>
+
+        <label for="gun">Uygun gün</label>
+        <select id="gun" name="gun" required>
+          <option value="">Seçin</option>
+          <option>Pazartesi</option>
+          <option>Salı</option>
+          <option>Çarşamba</option>
+          <option>Perşembe</option>
+          <option>Cuma</option>
+          <option>Cumartesi</option>
+        </select>
+
+        <button class="buton" type="submit">Gönder</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

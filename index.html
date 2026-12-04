@@ -52,7 +52,7 @@
     </div>
 
     <div class="yarin">
-      <h3>Yarın</h3>
+      <h3>Yarının önemli görevi</h3>
       <ol id="yarin-liste"></ol>
     </div>
     <div class="donem">
@@ -252,7 +252,7 @@
       t.setDate(t.getDate() + 1);
       var yarin = gunYazisi(t);
       var isler = Array.from(document.querySelectorAll('#yapilacak li, #yapiliyor li'))
-        .filter(function (li) { return li.dataset.tarih === yarin; })
+        .filter(function (li) { return li.dataset.tarih === yarin && li.dataset.onemli; })
         .sort(function (a, b) { return a.style.order - b.style.order; });
       var liste = document.getElementById('yarin-liste');
       liste.replaceChildren();
@@ -266,7 +266,7 @@
         }
         liste.appendChild(madde);
       });
-      if (!isler.length) liste.textContent = 'Yarın için görev yok.';
+      if (!isler.length) liste.textContent = 'Yarın için önemli görev yok.';
       if (isler.length > 3) liste.append('+' + (isler.length - 3) + ' görev daha');
     }
 

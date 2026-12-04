@@ -43,7 +43,7 @@
       </div>
       <input id="takvim" type="date" hidden>
     </div>
-    <div id="ay-takvimi" hidden>
+    <div id="ay-takvimi">
       <div class="ay-ust">
         <strong id="ay-adi"></strong>
         <button type="button" data-ay="-1" aria-label="Önceki ay">‹</button>
@@ -264,7 +264,6 @@
       if (!secilen) return;
       gorunum = secilen;
       this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.gorunum === gorunum); });
-      document.getElementById('ay-takvimi').hidden = gorunum === 'gun';
       if (gorunum === 'gun') takvim.value = gunYazisi(new Date());
       yenile();
     });

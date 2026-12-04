@@ -37,6 +37,7 @@
 
     <form id="gorev-formu">
       <input id="gorev" type="text" placeholder="Görev ekle" aria-label="Yeni görev" maxlength="120" required>
+      <input id="saat" type="time" aria-label="Saat (isteğe bağlı)" title="Saat (isteğe bağlı)">
       <button class="buton" type="submit">Ekle</button>
     </form>
 
@@ -66,6 +67,28 @@
   <script>
     document.getElementById('tarih').textContent = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
 
+    // Saat (isteğe bağlı): kaydedilmeden önce görev metninin başına eklenir ("10:00 · Toplantı")
+    document.addEventListener('submit', function (olay) {
+      if (olay.target.id !== 'gorev-formu') return;
+      var saat = document.getElementById('saat'), gorev = document.getElementById('gorev');
+      if (saat.value && gorev.value.trim()) gorev.value = saat.value + ' · ' + gorev.value.trim();
+      saat.value = '';
+    }, true);
+
+    // Kartlarda saati rozet yap ve saatli işleri saate göre üste diz
+    function saatleriGoster(liste) {
+      Array.from(liste.children).forEach(function (li) {
+        var span = li.querySelector('span');
+        var parca = span.textContent.match(/^(\d\d):(\d\d) · (.*)$/);
+        li.style.order = 1440;
+        if (!parca) return;
+        li.style.order = Number(parca[1]) * 60 + Number(parca[2]);
+        var rozet = document.createElement('time');
+        rozet.textContent = parca[1] + ':' + parca[2];
+        span.replaceChildren(rozet, parca[3]);
+      });
+    }
+
     // Görev sayaçları ve günün ilerlemesi: listeler değiştikçe güncellenir
     function ozetle() {
       var adet = {};
@@ -83,7 +106,8 @@
         : toplam + ' görevden ' + adet.bitti + ' tanesi bitti.';
     }
     document.querySelectorAll('.sutunlar ul').forEach(function (liste) {
-      new MutationObserver(ozetle).observe(liste, { childList: true });
+      new MutationObserver(function () { saatleriGoster(liste); ozetle(); }).observe(liste, { childList: true });
+      saatleriGoster(liste);
     });
     ozetle();
   </script>

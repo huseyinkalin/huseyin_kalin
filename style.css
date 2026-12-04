@@ -83,7 +83,7 @@ header { display: flex; justify-content: space-between; align-items: center; gap
 #gorev-formu:focus-within { border-color: var(--altin); }
 #gorev-formu input { min-width: 0; padding: 12px 4px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 #gorev-formu .buton { background: none; border: 0; box-shadow: none; color: var(--altin); padding: 6px 8px; }
-#gorev-formu input:placeholder-shown + .buton { visibility: hidden; }
+#gorev-formu #gorev:placeholder-shown ~ .buton { visibility: hidden; }
 /* İlerleme */
 .ilerleme { display: flex; align-items: center; gap: 18px; margin-bottom: 32px; }
 .halka {
@@ -120,6 +120,11 @@ li span { flex: 1; min-width: 150px; font-size: 1.02rem; overflow-wrap: anywhere
 .islemler [data-islem="ileri"] { min-width: 76px; margin-left: 6px; font-size: 0; font-weight: 700; color: var(--altin); background: rgba(201, 169, 106, .12); }
 .islemler [data-islem="ileri"]::after { content: "Başla"; font-size: .82rem; }
 #yapiliyor [data-islem="ileri"]::after { content: "Bitir"; }
+
+/* Saat */
+#gorev-formu #saat { flex: none; width: auto; font-size: .85rem; color: var(--soluk); }
+ul { display: flex; flex-direction: column; }
+li time { display: inline-block; margin-right: 10px; padding: 1px 8px; border: 1px solid var(--cizgi); border-radius: 8px; color: var(--altin); font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: none; }
 
 /* Geniş ekran */
 @media (min-width: 800px) {

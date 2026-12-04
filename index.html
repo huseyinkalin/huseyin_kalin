@@ -35,20 +35,29 @@
 
     <div class="sutunlar">
       <section>
-        <h2>Yapılacak</h2>
+        <h2>Yapılacak <span class="sayac">0</span></h2>
         <ul id="yapilacak"></ul>
       </section>
       <section>
-        <h2>Yapılıyor</h2>
+        <h2>Yapılıyor <span class="sayac">0</span></h2>
         <ul id="yapiliyor"></ul>
       </section>
       <section>
-        <h2>Bitti</h2>
+        <h2>Bitti <span class="sayac">0</span></h2>
         <ul id="bitti"></ul>
       </section>
     </div>
   </main>
 
   <script src="script.js"></script>
+  <script>
+    // Görev sayacı: listeler değiştikçe başlıktaki sayıyı günceller
+    document.querySelectorAll('.sutunlar section').forEach(function (bolum) {
+      var liste = bolum.querySelector('ul');
+      function say() { bolum.querySelector('.sayac').textContent = liste.children.length; }
+      new MutationObserver(say).observe(liste, { childList: true });
+      say();
+    });
+  </script>
 </body>
 </html>

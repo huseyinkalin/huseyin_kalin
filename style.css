@@ -60,6 +60,7 @@ section {
 }
 section:nth-child(2) { border-top-color: #e8890c; }
 section:nth-child(3) { border-top-color: #2b8a3e; }
+.sayac { float: right; min-width: 26px; padding: 0 8px; border-radius: 13px; background: #fff; font-size: .9rem; text-align: center; }
 ul { list-style: none; display: grid; gap: 8px; }
 ul:empty::after { content: "Henüz iş yok."; font-size: .9rem; opacity: .6; }
 #yapilacak:empty::after { content: "Yukarıdan ilk işini ekle."; }

@@ -201,3 +201,5 @@ ul:not(:empty):not(:has(li:not([hidden])))::after { content: "Bu dönemde iş yo
   header { flex-wrap: wrap; }
 }
 .yarin b { color: #ff4d4d; }
+/* Görev ekleme en üstte ve belirgin */
+#gorev-formu { margin: 18px 0 4px; padding: 4px 10px 4px 14px; border: 1px solid var(--altin); border-radius: 16px; background: rgba(201, 169, 106, .08); }

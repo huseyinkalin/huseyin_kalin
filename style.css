@@ -162,6 +162,19 @@ ul:not(:empty):not(:has(li:not([hidden])))::after { content: "Bu dönemde iş yo
 .ay-izgara em { gap: 2px; height: 4px; }
 .ay-izgara em i { width: 4px; height: 4px; }
 
+/* Önem ve yarın */
+.onem { margin: 0; cursor: pointer; }
+.onem input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.onem span { display: block; padding: 4px 6px; font-size: 1.2rem; color: var(--soluk); opacity: .5; }
+.onem input:checked + span { color: var(--altin); opacity: 1; }
+.onem input:focus-visible + span { outline: 2px solid var(--altin); }
+.sutunlar li.onemli span::after { content: " ★"; color: var(--altin); }
+.yarin { max-width: 280px; margin-top: 12px; font-size: .85rem; }
+.yarin h3 { font: 400 1rem var(--baslik); color: var(--altin); }
+.yarin ol { list-style: none; color: var(--soluk); }
+.yarin li { display: block; padding: 3px 0; border: 0; }
+.yarin li::before { content: none; }
+
 /* Geniş ekran */
 @media (min-width: 800px) {
   h1 { font-size: 2.6rem; }

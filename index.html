@@ -52,10 +52,15 @@
       <div class="ay-izgara" id="ay-izgara"></div>
     </div>
     <p class="gun" id="tarih"></p>
+    <div class="yarin">
+      <h3>Yarın</h3>
+      <ol id="yarin-liste"></ol>
+    </div>
 
     <form id="gorev-formu">
       <input id="gorev" type="text" placeholder="Görev ekle" aria-label="Yeni görev" maxlength="120" required>
       <input id="saat" type="time" aria-label="Saat (isteğe bağlı)" title="Saat (isteğe bağlı)">
+      <label class="onem" title="Önemli olarak işaretle"><input id="onemli" type="checkbox" aria-label="Önemli"><span>★</span></label>
       <button class="buton" type="submit">Ekle</button>
     </form>
 
@@ -90,7 +95,7 @@
         [0, '09:00 · Matematik ödevi', 'bitti'],
         [0, '10:00 · Proje toplantısı', 'yapiliyor'],
         [0, '16:30 · Kütüphaneye kitap iadesi', 'yapilacak'],
-        [1, '13:00 · Fizik laboratuvar raporu', 'yapilacak'],
+        [1, '! 13:00 · Fizik laboratuvar raporu', 'yapilacak'],
         [3, 'Sunum slaytlarını hazırla', 'yapilacak'],
         [8, '11:00 · Danışman görüşmesi', 'yapilacak'],
         [15, 'Final çalışma planı', 'yapilacak']
@@ -140,9 +145,10 @@
       if (olay.target.id !== 'gorev-formu') return;
       var saat = document.getElementById('saat'), gorev = document.getElementById('gorev');
       if (gorev.value.trim()) {
-        gorev.value = '[' + (takvim.value || gunYazisi(new Date())) + '] ' + (saat.value ? saat.value + ' · ' : '') + gorev.value.trim();
+        gorev.value = '[' + (takvim.value || gunYazisi(new Date())) + '] ' + (document.getElementById('onemli').checked ? '! ' : '') + (saat.value ? saat.value + ' · ' : '') + gorev.value.trim();
       }
       saat.value = '';
+      document.getElementById('onemli').checked = false;
     }, true);
 
     // Görevlerin tarih/saatini rozet yap, sırala, dönem dışındakileri gizle
@@ -151,10 +157,11 @@
       Array.from(liste.children).forEach(function (li) {
         var span = li.querySelector('span');
         if (!li.dataset.tarih) {
-          var parca = span.textContent.match(/^(?:\[(\d{4}-\d\d-\d\d)\] )?(?:(\d\d:\d\d) · )?([\s\S]*)$/);
+          var parca = span.textContent.match(/^(?:\[(\d{4}-\d\d-\d\d)\] )?(! )?(?:(\d\d:\d\d) · )?([\s\S]*)$/);
           li.dataset.tarih = parca[1] || gunYazisi(new Date(Number(li.dataset.id)));
-          li.dataset.saat = parca[2] || '';
-          li.dataset.metin = parca[3];
+          li.dataset.onemli = parca[2] ? '1' : '';
+          li.dataset.saat = parca[3] || '';
+          li.dataset.metin = parca[4];
         }
         var tarih = li.dataset.tarih, saat = li.dataset.saat;
         var etiket = [gorunum === 'gun' ? '' : bicim(tarihYap(tarih), { day: 'numeric', month: 'short' }), saat].join(' ').trim();
@@ -164,9 +171,10 @@
           rozet.textContent = etiket;
           span.prepend(rozet);
         }
-        // Gün sırası, aynı gün içinde saat sırası (saatsizler sonda)
+        li.classList.toggle('onemli', li.dataset.onemli === '1');
+        // Önce önemliler, sonra gün sırası, aynı gün içinde saat sırası (saatsizler sonda)
         var dakika = saat ? Number(saat.slice(0, 2)) * 60 + Number(saat.slice(3)) : 1440;
-        li.style.order = (Number(tarih.slice(0, 4)) - 2000) * 600000 + Number(tarih.slice(-2)) * 1500 + Number(tarih.slice(5, 7)) * 50000 + dakika;
+        li.style.order = (li.dataset.onemli ? 0 : 100000000) + (Number(tarih.slice(0, 4)) - 2000) * 600000 + Number(tarih.slice(-2)) * 1500 + Number(tarih.slice(5, 7)) * 50000 + dakika;
         li.hidden = tarih < sinir[0] || tarih > sinir[1];
       });
     }
@@ -232,9 +240,29 @@
       yenile();
     });
 
+    // Yarının bitmemiş işleri: önemliler önce, sonra saate göre (en fazla 3)
+    function yariniYaz() {
+      var t = new Date();
+      t.setDate(t.getDate() + 1);
+      var yarin = gunYazisi(t);
+      var isler = Array.from(document.querySelectorAll('#yapilacak li, #yapiliyor li'))
+        .filter(function (li) { return li.dataset.tarih === yarin; })
+        .sort(function (a, b) { return a.style.order - b.style.order; });
+      var liste = document.getElementById('yarin-liste');
+      liste.replaceChildren();
+      isler.slice(0, 3).forEach(function (li) {
+        var madde = document.createElement('li');
+        madde.textContent = (li.dataset.onemli ? '★ ' : '') + (li.dataset.saat ? li.dataset.saat + ' ' : '') + li.dataset.metin;
+        liste.appendChild(madde);
+      });
+      if (!isler.length) liste.textContent = 'Yarın için görev yok.';
+      if (isler.length > 3) liste.append('+' + (isler.length - 3) + ' görev daha');
+    }
+
     // Görev sayaçları ve günün ilerlemesi: listeler değiştikçe güncellenir
     function ozetle() {
       takvimiCiz();
+      yariniYaz();
       var adet = {};
       document.querySelectorAll('.sutunlar section').forEach(function (bolum) {
         var liste = bolum.querySelector('ul');

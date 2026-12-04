@@ -135,13 +135,28 @@ li time { display: inline-block; margin-right: 10px; padding: 1px 8px; border: 1
 .donem + .gun { margin-top: 10px; }
 ul:not(:empty):not(:has(li:not([hidden])))::after { content: "Bu dönemde iş yok."; display: block; padding: 14px 0; color: var(--soluk); font-size: .88rem; }
 
+/* Aylık takvim */
+#ay-takvimi { margin-top: 12px; padding: 14px 10px 8px; border: 1px solid var(--cizgi); border-radius: 22px; background: rgba(255, 255, 255, .035); }
+.ay-ust { display: flex; align-items: center; gap: 4px; padding: 0 6px 8px; }
+.ay-ust strong { margin-right: auto; font: 400 1.25rem var(--baslik); color: var(--altin); }
+.ay-ust button { min-width: 38px; padding: 0; border: 0; font-size: 1.4rem; }
+.ay-izgara { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.ay-izgara > span { font-size: .72rem; font-weight: 700; color: var(--soluk); padding-bottom: 4px; }
+.ay-izgara button { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 0; padding: 0; border: 0; border-radius: 12px; font-size: .95rem; }
+.ay-izgara button.secili { background: rgba(201, 169, 106, .16); }
+.ay-izgara button.bugun { background: var(--altin); color: #17140d; font-weight: 700; }
+.ay-izgara em { display: flex; gap: 3px; height: 6px; }
+.ay-izgara em i { width: 6px; height: 6px; border-radius: 50%; background: var(--altin); }
+.ay-izgara em i.yapiliyor { background: #d27d5a; }
+.ay-izgara em i.bitti { background: #6bae8a; }
+.ay-izgara .bugun em i { background: #17140d; }
+
 /* Geniş ekran */
 @media (min-width: 800px) {
   h1 { font-size: 2.6rem; }
-  #pano-ekrani:not([hidden]) { display: grid; grid-template-columns: 340px 1fr; align-items: start; gap: 64px; min-height: 100vh; align-content: center; padding-top: 40px; }
+  #pano-ekrani:not([hidden]) { display: grid; grid-template-columns: 380px 1fr; align-items: start; gap: 64px; min-height: 100vh; align-content: center; padding-top: 40px; }
   h2 { font-size: 1.6rem; }
   li { padding: 18px 0; }
-  .ozet { position: sticky; top: 40px; }
   .ozet .ilerleme { margin-bottom: 0; }
   header { flex-wrap: wrap; }
 }

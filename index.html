@@ -41,7 +41,15 @@
         <button type="button" data-gorunum="hafta" aria-pressed="false">Hafta</button>
         <button type="button" data-gorunum="ay" aria-pressed="false">Ay</button>
       </div>
-      <input id="takvim" type="date" aria-label="Tarih seç" title="Tarih seç">
+      <input id="takvim" type="date" hidden>
+    </div>
+    <div id="ay-takvimi">
+      <div class="ay-ust">
+        <strong id="ay-adi"></strong>
+        <button type="button" data-ay="-1" aria-label="Önceki ay">‹</button>
+        <button type="button" data-ay="1" aria-label="Sonraki ay">›</button>
+      </div>
+      <div class="ay-izgara" id="ay-izgara"></div>
     </div>
     <p class="gun" id="tarih"></p>
 
@@ -146,8 +154,62 @@
         : bicim(a[0], { month: 'long', year: 'numeric' });
     }
 
+    // Aylık takvim: bugün dolu daire, seçili gün/hafta/ay vurgulu, görevli günlerde renkli nokta
+    function takvimiCiz() {
+      var secili = tarihYap(takvim.value), sinir = aralik().map(gunYazisi), bugun = gunYazisi(new Date());
+      var yil = secili.getFullYear(), ay = secili.getMonth();
+      document.getElementById('ay-adi').textContent = bicim(secili, { month: 'long', year: 'numeric' });
+
+      var noktalar = {};
+      document.querySelectorAll('.sutunlar li[data-tarih]').forEach(function (li) {
+        var durum = li.parentElement.id;
+        (noktalar[li.dataset.tarih] = noktalar[li.dataset.tarih] || {})[durum] = true;
+      });
+
+      var izgara = document.getElementById('ay-izgara');
+      izgara.replaceChildren();
+      ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].forEach(function (ad) {
+        var b = document.createElement('span');
+        b.textContent = ad;
+        izgara.appendChild(b);
+      });
+      var bosluk = (new Date(yil, ay, 1).getDay() + 6) % 7;
+      for (var i = 0; i < bosluk; i++) izgara.appendChild(document.createElement('i'));
+      for (var g = 1; g <= new Date(yil, ay + 1, 0).getDate(); g++) {
+        var gun = gunYazisi(new Date(yil, ay, g));
+        var kutu = document.createElement('button');
+        kutu.type = 'button';
+        kutu.dataset.gun = gun;
+        kutu.textContent = g;
+        if (gun === bugun) kutu.classList.add('bugun');
+        if (gun >= sinir[0] && gun <= sinir[1]) kutu.classList.add('secili');
+        var isaret = document.createElement('em');
+        Object.keys(noktalar[gun] || {}).forEach(function (durum) {
+          var n = document.createElement('i');
+          n.className = durum;
+          isaret.appendChild(n);
+        });
+        if (noktalar[gun]) kutu.setAttribute('aria-label', g + ', görev var');
+        kutu.appendChild(isaret);
+        izgara.appendChild(kutu);
+      }
+    }
+
+    document.getElementById('ay-takvimi').addEventListener('click', function (olay) {
+      var b = olay.target.closest('button');
+      if (!b) return;
+      if (b.dataset.gun) {
+        takvim.value = b.dataset.gun;
+      } else {
+        var t = tarihYap(takvim.value);
+        takvim.value = gunYazisi(new Date(t.getFullYear(), t.getMonth() + Number(b.dataset.ay), 1));
+      }
+      yenile();
+    });
+
     // Görev sayaçları ve günün ilerlemesi: listeler değiştikçe güncellenir
     function ozetle() {
+      takvimiCiz();
       var adet = {};
       document.querySelectorAll('.sutunlar section').forEach(function (bolum) {
         var liste = bolum.querySelector('ul');
@@ -178,7 +240,6 @@
       gorunum = secilen;
       this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.gorunum === gorunum); });
       yenile();
-      if (gorunum !== 'gun' && takvim.showPicker) takvim.showPicker();
     });
     yenile();
   </script>

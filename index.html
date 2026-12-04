@@ -28,9 +28,12 @@
 
   <main id="pano-ekrani" hidden>
     <div class="ozet">
-    <header>
-      <h1>Merhaba, <span id="kim"></span></h1>
-      <button id="cikis" type="button">Çıkış</button>
+    <header style="flex-wrap: wrap;">
+      <h1 style="flex: 1 1 12rem;">Merhaba, <span id="kim"></span></h1>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <input id="takvim" type="date" aria-label="Takvim" title="Takvim" style="width: auto; padding: 6px 10px; font-size: .85rem;">
+        <button id="cikis" type="button">Çıkış</button>
+      </div>
     </header>
 
     <p class="gun">Bugünün listesi · <time id="tarih"></time></p>
@@ -66,6 +69,10 @@
   <script src="script.js"></script>
   <script>
     document.getElementById('tarih').textContent = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+
+    // Takvim bugünün tarihiyle açılır
+    var bugun = new Date();
+    document.getElementById('takvim').value = bugun.getFullYear() + '-' + String(bugun.getMonth() + 1).padStart(2, '0') + '-' + String(bugun.getDate()).padStart(2, '0');
 
     // Saat (isteğe bağlı): kaydedilmeden önce görev metninin başına eklenir ("10:00 · Toplantı")
     document.addEventListener('submit', function (olay) {

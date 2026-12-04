@@ -22,7 +22,7 @@
       <p id="hata" role="alert"></p>
       <button class="buton" type="submit">Giriş yap</button>
     </form>
-    <p class="not">İlk girişte hesabın otomatik oluşur. Bilgiler yalnızca bu tarayıcıda saklanır.</p>
+    <p class="not">İlk girişte hesabın otomatik oluşur. Bilgiler yalnızca bu tarayıcıda saklanır.<br>Denemek için kullanıcı adı ve şifre: <strong>demo</strong></p>
     </div>
   </main>
 
@@ -43,7 +43,7 @@
       </div>
       <input id="takvim" type="date" hidden>
     </div>
-    <div id="ay-takvimi">
+    <div id="ay-takvimi" hidden>
       <div class="ay-ust">
         <strong id="ay-adi"></strong>
         <button type="button" data-ay="-1" aria-label="Önceki ay">‹</button>
@@ -81,6 +81,31 @@
     </div>
   </main>
 
+  <script>
+    // Deneme hesabı: yoksa örnek görevlerle bir kez oluşturulur (kullanıcı: demo, şifre: demo)
+    (function () {
+      var hesaplar = JSON.parse(localStorage.getItem('pano-kullanicilar') || '{}');
+      if (hesaplar.demo !== undefined) return;
+      var ornek = [
+        [0, '09:00 · Matematik ödevi', 'bitti'],
+        [0, '10:00 · Proje toplantısı', 'yapiliyor'],
+        [0, '16:30 · Kütüphaneye kitap iadesi', 'yapilacak'],
+        [1, '13:00 · Fizik laboratuvar raporu', 'yapilacak'],
+        [3, 'Sunum slaytlarını hazırla', 'yapilacak'],
+        [8, '11:00 · Danışman görüşmesi', 'yapilacak'],
+        [15, 'Final çalışma planı', 'yapilacak']
+      ];
+      var gorevler = ornek.map(function (o, i) {
+        var t = new Date();
+        t.setDate(t.getDate() + o[0]);
+        var gun = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+        return { id: Date.now() + i, metin: '[' + gun + '] ' + o[1], durum: o[2] };
+      });
+      hesaplar.demo = 'demo';
+      localStorage.setItem('pano-kullanicilar', JSON.stringify(hesaplar));
+      localStorage.setItem('pano-gorevler-demo', JSON.stringify(gorevler));
+    })();
+  </script>
   <script src="script.js"></script>
   <script>
     // Gün / hafta / ay görünümü. Her görevin tarihi ve saati metnin başında saklanır:
@@ -239,6 +264,8 @@
       if (!secilen) return;
       gorunum = secilen;
       this.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.gorunum === gorunum); });
+      document.getElementById('ay-takvimi').hidden = gorunum === 'gun';
+      if (gorunum === 'gun') takvim.value = gunYazisi(new Date());
       yenile();
     });
     yenile();

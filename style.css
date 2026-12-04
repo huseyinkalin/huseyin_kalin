@@ -1,3 +1,4 @@
+@charset "utf-8";
 /* Önce telefon, geniş ekran en altta */
 :root {
   --yazi: #efe9dc;
@@ -150,6 +151,16 @@ ul:not(:empty):not(:has(li:not([hidden])))::after { content: "Bu dönemde iş yo
 .ay-izgara em i.yapiliyor { background: #d27d5a; }
 .ay-izgara em i.bitti { background: #6bae8a; }
 .ay-izgara .bugun em i { background: #17140d; }
+
+/* Küçük takvim */
+#ay-takvimi { max-width: 280px; padding: 8px 8px 6px; border-radius: 16px; }
+.ay-ust { padding: 0 4px 4px; }
+.ay-ust strong { font-size: 1rem; }
+.ay-ust button { min-width: 30px; min-height: 30px; font-size: 1.1rem; }
+.ay-izgara > span { font-size: .65rem; }
+.ay-izgara button { aspect-ratio: auto; height: 34px; gap: 1px; border-radius: 9px; font-size: .8rem; }
+.ay-izgara em { gap: 2px; height: 4px; }
+.ay-izgara em i { width: 4px; height: 4px; }
 
 /* Geniş ekran */
 @media (min-width: 800px) {

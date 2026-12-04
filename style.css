@@ -175,6 +175,13 @@ ul:not(:empty):not(:has(li:not([hidden])))::after { content: "Bu dönemde iş yo
 .yarin li { display: block; padding: 3px 0; border: 0; }
 .yarin li::before { content: none; }
 
+/* Alttaki ilerleme: günlük, haftalık, aylık */
+.ilerleme { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--cizgi); text-align: center; }
+.ilerleme .halka { width: 84px; height: 84px; margin: 0 auto 8px; }
+.ilerleme span { font: 400 1.25rem var(--baslik); }
+.ilerleme h3 { font: 400 1rem var(--baslik); color: var(--altin); }
+.ilerleme p { color: var(--soluk); font-size: .8rem; }
+
 /* Geniş ekran */
 @media (min-width: 800px) {
   h1 { font-size: 2.6rem; }

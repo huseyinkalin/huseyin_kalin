@@ -32,8 +32,10 @@
       <button id="cikis" type="button">Çıkış</button>
     </header>
 
+    <p class="gun">Bugünün listesi · <time id="tarih"></time></p>
+
     <form id="gorev-formu">
-      <input id="gorev" type="text" placeholder="Ne yapman gerekiyor?" aria-label="Yeni görev" maxlength="120" required>
+      <input id="gorev" type="text" placeholder="Görev ekle" aria-label="Yeni görev" maxlength="120" required>
       <button class="buton" type="submit">Ekle</button>
     </form>
 
@@ -55,6 +57,8 @@
 
   <script src="script.js"></script>
   <script>
+    document.getElementById('tarih').textContent = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+
     // Görev sayacı: listeler değiştikçe başlıktaki sayıyı günceller
     document.querySelectorAll('.sutunlar section').forEach(function (bolum) {
       var liste = bolum.querySelector('ul');
